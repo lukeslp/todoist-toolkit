@@ -2,14 +2,12 @@
 """
 Todoist CLI - Command-line interface for Todoist task management.
 
-Author: Luke Steuber
-
 Usage:
     todoist tasks                    # List all tasks
     todoist tasks -p "Work"          # Filter by project
     todoist projects                 # List projects
     todoist add "Buy groceries"      # Add task
-    todoist add "Meeting" -d "tomorrow 3pm" -p 4  # With due date and priority
+    todoist add "Meeting" -d "tomorrow 3pm" -P 4  # With due date and priority
     todoist complete <task_id>       # Complete task
     todoist delete <task_id>         # Delete task
 """
@@ -17,7 +15,6 @@ Usage:
 import argparse
 import os
 import sys
-from datetime import datetime
 from typing import Optional
 
 # Try to import the official SDK

@@ -72,6 +72,22 @@ todoist update TASK_ID --content "New task name"
 
 MIT License - see LICENSE file for details.
 
-## Author
+## Development and testing
 
-Luke Steuber - [lukesteuber.com](https://lukesteuber.com)
+The project requires Python 3.8 or newer. Install from a checkout with:
+
+```bash
+python -m pip install .
+```
+
+Run the offline CLI smoke checks and mocked operation tests with:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The tests use a stand-in for the Todoist SDK and do not contact Todoist. They do
+not verify compatibility with released SDK versions. The CLI expects paginated
+task and project results; compatibility across the declared SDK dependency range
+has not been verified. Task and project commands require an API token and network
+access.
