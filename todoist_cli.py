@@ -395,7 +395,11 @@ Environment:
     args = parser.parse_args()
 
     if hasattr(args, "func"):
-        args.func(args)
+        try:
+            args.func(args)
+        except KeyboardInterrupt:
+            print("Interrupted", file=sys.stderr)
+            sys.exit(130)
     else:
         parser.print_help()
 
