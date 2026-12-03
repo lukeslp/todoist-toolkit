@@ -82,7 +82,7 @@ def get_project_id_by_name(api: TodoistAPI, project_name: str) -> Optional[str]:
     """Look up project ID by name (case-insensitive)."""
     for page in api.get_projects():
         for proj in page:
-            if proj.name.lower() == project_name.lower():
+            if proj.name.casefold() == project_name.casefold():
                 return proj.id
     return None
 
