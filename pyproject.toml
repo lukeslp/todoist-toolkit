@@ -24,7 +24,6 @@ classifiers = [
     "Intended Audience :: End Users/Desktop",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.8",
     "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
@@ -32,9 +31,9 @@ classifiers = [
     "License :: OSI Approved :: MIT License",
     "Topic :: Utilities",
 ]
-requires-python = ">=3.8"
+requires-python = ">=3.9"
 dependencies = [
-    "todoist-api-python>=2.0.0",
+    "todoist-api-python>=3.1.0",
 ]
 
 [project.urls]
