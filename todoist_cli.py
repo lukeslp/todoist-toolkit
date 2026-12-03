@@ -14,6 +14,7 @@ Usage:
 
 import argparse
 import os
+import re
 import sys
 from typing import Optional
 
@@ -52,6 +53,15 @@ def get_api() -> TodoistAPI:
     return TodoistAPI(get_api_key())
 
 
+def _redact_api_key(message: str) -> str:
+    api_key = os.environ.get('TODOIST_API_KEY', '')
+    if not api_key:
+        return message
+
+    pattern = "|".join(re.escape(token) for token in (api_key, api_key.strip()) if token)
+    return re.sub(pattern, "[redacted]", message)
+
+
 def format_priority(priority: int) -> str:
     """
     Format priority for display.
@@ -79,8 +89,8 @@ def get_project_id_by_name(api: TodoistAPI, project_name: str) -> Optional[str]:
 
 def list_tasks(args: argparse.Namespace) -> None:
     """List active tasks with optional project filter."""
-    api = get_api()
     try:
+        api = get_api()
         # Build filter parameters
         task_params = {}
 
@@ -111,14 +121,14 @@ def list_tasks(args: argparse.Namespace) -> None:
             print(format_task_row(task.id, prio, due_str, task.content))
 
     except Exception as e:
-        print(f"Error fetching tasks: {e}")
+        print(_redact_api_key(f"Error fetching tasks: {e}"))
         sys.exit(1)
 
 
 def add_task(args: argparse.Namespace) -> None:
     """Create a new task."""
-    api = get_api()
     try:
+        api = get_api()
         # Build task parameters
         task_params = {
             'content': args.content,
@@ -141,14 +151,14 @@ def add_task(args: argparse.Namespace) -> None:
         print(f"  Priority: {format_priority(task.priority)}")
 
     except Exception as e:
-        print(f"Error creating task: {e}")
+        print(_redact_api_key(f"Error creating task: {e}"))
         sys.exit(1)
 
 
 def complete_task(args: argparse.Namespace) -> None:
     """Close/Complete a task by ID."""
-    api = get_api()
     try:
+        api = get_api()
         is_success = api.complete_task(task_id=args.task_id)
         if is_success:
             print(f"Task {args.task_id} marked as completed.")
@@ -156,14 +166,14 @@ def complete_task(args: argparse.Namespace) -> None:
             print(f"Error: Could not complete task {args.task_id}.")
             sys.exit(1)
     except Exception as e:
-        print(f"Error completing task: {e}")
+        print(_redact_api_key(f"Error completing task: {e}"))
         sys.exit(1)
 
 
 def delete_task(args: argparse.Namespace) -> None:
     """Delete a task by ID."""
-    api = get_api()
     try:
+        api = get_api()
         is_success = api.delete_task(task_id=args.task_id)
         if is_success:
             print(f"Task {args.task_id} deleted.")
@@ -171,14 +181,14 @@ def delete_task(args: argparse.Namespace) -> None:
             print(f"Error: Could not delete task {args.task_id}.")
             sys.exit(1)
     except Exception as e:
-        print(f"Error deleting task: {e}")
+        print(_redact_api_key(f"Error deleting task: {e}"))
         sys.exit(1)
 
 
 def list_projects(args: argparse.Namespace) -> None:
     """List all projects."""
-    api = get_api()
     try:
+        api = get_api()
         # Collect all projects from paginated results
         all_projects = []
         for page in api.get_projects():
@@ -196,14 +206,14 @@ def list_projects(args: argparse.Namespace) -> None:
             indent = "  " if has_parent else ""
             print(f"{proj.id:<20} | {indent}{proj.name}")
     except Exception as e:
-        print(f"Error fetching projects: {e}")
+        print(_redact_api_key(f"Error fetching projects: {e}"))
         sys.exit(1)
 
 
 def get_task(args: argparse.Namespace) -> None:
     """Get details of a single task."""
-    api = get_api()
     try:
+        api = get_api()
         task = api.get_task(task_id=args.task_id)
 
         print(f"Task Details")
@@ -219,14 +229,14 @@ def get_task(args: argparse.Namespace) -> None:
             print(f"  Labels:      {', '.join(task.labels)}")
 
     except Exception as e:
-        print(f"Error fetching task: {e}")
+        print(_redact_api_key(f"Error fetching task: {e}"))
         sys.exit(1)
 
 
 def update_task(args: argparse.Namespace) -> None:
     """Update an existing task."""
-    api = get_api()
     try:
+        api = get_api()
         update_params = {}
 
         if args.content:
@@ -249,7 +259,7 @@ def update_task(args: argparse.Namespace) -> None:
             sys.exit(1)
 
     except Exception as e:
-        print(f"Error updating task: {e}")
+        print(_redact_api_key(f"Error updating task: {e}"))
         sys.exit(1)
 
 
