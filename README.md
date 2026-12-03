@@ -74,7 +74,7 @@ MIT License - see LICENSE file for details.
 
 ## Development and testing
 
-The project requires Python 3.8 or newer. Install from a checkout with:
+The project requires Python 3.9 or newer. Install from a checkout with:
 
 ```bash
 python -m pip install .
@@ -88,6 +88,7 @@ python -m unittest discover -s tests -v
 
 The tests use a stand-in for the Todoist SDK and do not contact Todoist. They do
 not verify compatibility with released SDK versions. The CLI expects paginated
-task and project results; compatibility across the declared SDK dependency range
-has not been verified. Task and project commands require an API token and network
-access.
+task and project results and the `complete_task` method, which first appear in
+`todoist-api-python` 3.1.0, so that is the declared minimum; its call signatures
+were compared with 3.1.0 and 4.0.1 but not exercised against Todoist. Task and
+project commands require an API token and network access.
