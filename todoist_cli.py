@@ -186,7 +186,7 @@ def delete_task(args: argparse.Namespace) -> None:
 
 
 def list_projects(args: argparse.Namespace) -> None:
-    """List all projects."""
+    """List active projects (archived projects are not included)."""
     try:
         api = get_api()
         # Collect all projects from paginated results
@@ -272,7 +272,7 @@ def main() -> None:
 Examples:
   todoist tasks                         List all active tasks
   todoist tasks -p "Work"               Filter tasks by project
-  todoist projects                      List all projects
+  todoist projects                      List active projects
   todoist add "Buy groceries"           Add a simple task
   todoist add "Meeting" -d "tomorrow"   Add task with due date
   todoist add "Urgent" -P 4             Add high-priority task
@@ -304,7 +304,7 @@ Environment:
     parser_proj = subparsers.add_parser(
         "projects",
         aliases=["proj"],
-        help="List all projects"
+        help="List active projects"
     )
     parser_proj.set_defaults(func=list_projects)
 
